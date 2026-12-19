@@ -24,10 +24,16 @@ able to browse the website or the product catalog.
 
 1. Install the plugin via Composer
 ```bash
+composer config extra.symfony.allow-contrib true
 composer require bitexpert/sylius-force-login-plugin
 ```
 
-2. Enable the plugin
+Symfony Flex then enables the plugin and creates its config and routing files.
+
+<details>
+<summary>Not using Symfony Flex or contrib recipes? Do this manually</summary>
+
+1. Enable the plugin
 ```php
 <?php
 # config/bundles.php
@@ -38,7 +44,7 @@ return [
 ];
 ```
 
-3. Import config
+2. Import config
 ```yaml
 # config/packages/_sylius.yaml
 imports:
@@ -49,7 +55,7 @@ imports:
     # ...
 ```
 
-4. Import routing
+3. Import routing
 ```yaml
 # config/routes/bitexpert_sylius_force_login.yaml
 bitexpert_sylius_forcelogin:
@@ -57,7 +63,11 @@ bitexpert_sylius_forcelogin:
   prefix: '/%sylius_admin.path_name%'
 ```
 
-5. Update your database schema
+</details>
+
+The following steps are always required, with or without Symfony Flex.
+
+2. Update your database schema
 ```bash
 php bin/console doctrine:migrations:diff
 php bin/console doctrine:migrations:migrate
